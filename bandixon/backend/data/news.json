@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "title": "Bandixon tumanida yangi maktab qurilishi boshlandi",
+    "category": "jamiyat",
+    "summary": "Bandixon tumanida 500 o'quvchiga mo'ljallangan zamonaviy maktab qurilishi rasman boshlandi. Loyiha 2026 yilga qadar yakunlanishi rejalashtirilgan.",
+    "content": "Bandixon tumani hokimi tomonidan yangi maktab qurilishining poydevori qo'yildi. Maktab 3 qavatli bo'lib, 500 o'ringa mo'ljallangan. Zamonaviy laboratoriyalar, sport zali va kutubxona ham qurilishi rejalashtirilgan.",
+    "date": "2025-06-15",
+    "views": 1240,
+    "emoji": "🏫",
+    "author": "Bandixon Tahririyati"
+  },
+  {
+    "id": 2,
+    "title": "Himoya sohasida yangi texnologiyalar joriy etilmoqda",
+    "category": "himoya",
+    "summary": "Mintaqaviy himoya idorasi zamonaviy raqamli tizimlarni joriy etish bo'yicha yangi dasturni e'lon qildi.",
+    "content": "Himoya idorasi xodimlari yangi raqamli monitoring tizimi bilan tanishdi. Tizim 24/7 rejimda ishlaydi va avtomatik ogohlantirishlar beradi.",
+    "date": "2025-06-14",
+    "views": 890,
+    "emoji": "🛡️",
+    "author": "Bandixon Tahririyati"
+  },
+  {
+    "id": 3,
+    "title": "Raqamli texnologiyalar forumi Bandixonda bo'lib o'tdi",
+    "category": "texnologiya",
+    "summary": "O'zbekistondagi eng yirik raqamli texnologiyalar forumi Bandixon shahrida muvaffaqiyatli yakunlandi.",
+    "content": "Forumda 200 dan ortiq ishtirokchi qatnashdi. IT mutaxassislar, tadbirkorlar va yoshlar birgalikda texnologiya sohasi istiqbollarini muhokama qildi.",
+    "date": "2025-06-13",
+    "views": 2100,
+    "emoji": "💻",
+    "author": "Bandixon Tahririyati"
+  },
+  {
+    "id": 4,
+    "title": "Viloyat hokimi Bandixon tumanida muhim uchrashuvlar o'tkazdi",
+    "category": "siyosat",
+    "summary": "Viloyat hokimi tuman rahbarlari bilan rivojlanish masalalari yuzasidan muhim muzokaralar olib bordi.",
+    "content": "Uchrashuvda tuman infratuzilmasini rivojlantirish, yangi ish o'rinlari yaratish va ijtimoiy dasturlarni kengaytirish masalalari ko'rib chiqildi.",
+    "date": "2025-06-12",
+    "views": 760,
+    "emoji": "🏛️",
+    "author": "Bandixon Tahririyati"
+  },
+  {
+    "id": 5,
+    "title": "Mahalla faollari himoya masalalari bo'yicha treningda qatnashdi",
+    "category": "himoya",
+    "summary": "100 dan ortiq mahalla faollari aholini himoya qilish bo'yicha maxsus treningni muvaffaqiyatli yakunladi.",
+    "content": "Trening davomida favqulodda vaziyatlarda harakat qilish tartibi, tibbiy yordam ko'rsatish usullari va xavfsizlik qoidalari o'rgatildi.",
+    "date": "2025-06-11",
+    "views": 430,
+    "emoji": "👥",
+    "author": "Bandixon Tahririyati"
+  },
+  {
+    "id": 6,
+    "title": "Tuman markazida yangi sport majmuasi ochildi",
+    "category": "jamiyat",
+    "summary": "Bandixon tumanida zamonaviy sport majmuasi rasman foydalanishga topshirildi. Majmuada 10 xil sport turi bilan shug'ullanish mumkin.",
+    "content": "Sport majmuasida futbol maydoni, tennis korteri, suzish havzasi va fitnes markazi mavjud. Har kuni 500 dan ortiq kishiga xizmat ko'rsatish imkoniyati yaratilgan.",
+    "date": "2025-06-10",
+    "views": 1580,
+    "emoji": "🏟️",
+    "author": "Bandixon Tahririyati"
+  }
+]

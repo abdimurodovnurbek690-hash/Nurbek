@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bandixon Admin — Kirish</title>
+  <link rel="stylesheet" href="css/admin.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="login-page">
+
+  <div class="login-bg">
+    <div class="login-particles"></div>
+  </div>
+
+  <div class="login-wrap">
+    <div class="login-card">
+
+      <div class="login-logo">
+        <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h1>Bandixon</h1>
+        <p>Admin Boshqaruv Paneli</p>
+      </div>
+
+      <div class="login-alert" id="loginAlert" style="display:none"></div>
+
+      <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label><i class="fa-solid fa-user"></i> Foydalanuvchi nomi</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input type="text" id="username" placeholder="admin" autocomplete="username" required/>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label><i class="fa-solid fa-lock"></i> Parol</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required/>
+            <button type="button" class="toggle-pass" onclick="togglePass()">
+              <i class="fa-solid fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-options">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe"/> Eslab qolish
+          </label>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span id="loginBtnText"><i class="fa-solid fa-right-to-bracket"></i> Kirish</span>
+          <span id="loginBtnLoad" style="display:none"><i class="fa-solid fa-spinner fa-spin"></i> Tekshirilmoqda...</span>
+        </button>
+      </form>
+
+      <div class="login-hint">
+        <i class="fa-solid fa-circle-info"></i>
+        Demo: <strong>admin</strong> / <strong>admin123</strong>
+      </div>
+
+      <a href="../frontend/index.html" class="back-site">
+        <i class="fa-solid fa-arrow-left"></i> Saytga qaytish
+      </a>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

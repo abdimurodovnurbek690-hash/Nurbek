@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bandixon Admin — Dashboard</title>
+  <link rel="stylesheet" href="css/admin.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-page">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Bandixon</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard" onclick="showSection('dashboard',this)">
+        <i class="fa-solid fa-gauge"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-section="news" onclick="showSection('news',this)">
+        <i class="fa-solid fa-newspaper"></i><span>Yangiliklar</span>
+        <span class="badge" id="newsBadge">0</span>
+      </a>
+      <a href="#" class="nav-item" data-section="daily" onclick="showSection('daily',this)">
+        <i class="fa-solid fa-lightbulb"></i><span>Kunlik Ma'lumot</span>
+      </a>
+      <a href="#" class="nav-item" data-section="weather" onclick="showSection('weather',this)">
+        <i class="fa-solid fa-cloud-sun"></i><span>Ob-havo sozlama</span>
+      </a>
+      <a href="#" class="nav-item" data-section="settings" onclick="showSection('settings',this)">
+        <i class="fa-solid fa-gear"></i><span>Sozlamalar</span>
+      </a>
+      <div class="nav-divider"></div>
+      <a href="../frontend/index.html" class="nav-item" target="_blank">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Saytni ko'rish</span>
+      </a>
+      <a href="#" class="nav-item logout" onclick="handleLogout()">
+        <i class="fa-solid fa-right-from-bracket"></i><span>Chiqish</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main-wrap">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="sidebar-toggle" onclick="toggleSidebar()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-right">
+        <div class="topbar-time" id="topbarTime"></div>
+        <div class="admin-badge">
+          <i class="fa-solid fa-user-shield"></i>
+          <span id="adminName">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== DASHBOARD SECTION ===== -->
+    <section class="content-section active" id="sec-dashboard">
+      <div class="page-header">
+        <h2>Dashboard</h2>
+        <p>Saytning umumiy holati</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card primary">
+          <div class="stat-icon"><i class="fa-solid fa-newspaper"></i></div>
+          <div class="stat-info">
+            <div class="stat-num" id="ds-news">0</div>
+            <div class="stat-label">Jami yangiliklar</div>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon"><i class="fa-solid fa-eye"></i></div>
+          <div class="stat-info">
+            <div class="stat-num" id="ds-views">7,842</div>
+            <div class="stat-label">Jami ko'rishlar</div>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon"><i class="fa-solid fa-calendar-day"></i></div>
+          <div class="stat-info">
+            <div class="stat-num" id="ds-daily">1</div>
+            <div class="stat-label">Kunlik ma'lumotlar</div>
+          </div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-info">
+            <div class="stat-num">1,240+</div>
+            <div class="stat-label">Kunlik o'quvchilar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> So'nggi yangiliklar</h3>
+            <button class="btn-sm" onclick="showSection('news', document.querySelector('[data-section=news]'))">
+              Barchasi <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div id="recentNewsTable"></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fa-solid fa-chart-pie"></i> Kategoriyalar</h3>
+          </div>
+          <div id="categoryStats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== YANGILIKLAR SECTION ===== -->
+    <section class="content-section" id="sec-news">
+      <div class="page-header">
+        <h2>Yangiliklar Boshqaruvi</h2>
+        <p>Yangiliklar qo'shish, tahrirlash va o'chirish</p>
+        <button class="btn-primary" onclick="openNewsModal()">
+          <i class="fa-solid fa-plus"></i> Yangi yangilik
+        </button>
+      </div>
+
+      <div class="table-controls">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="newsSearch" placeholder="Yangilik qidirish..." oninput="filterNewsTable()"/>
+        </div>
+        <select id="catFilter" onchange="filterNewsTable()">
+          <option value="all">Barcha kategoriyalar</option>
+          <option value="himoya">Himoya</option>
+          <option value="jamiyat">Jamiyat</option>
+          <option value="texnologiya">Texnologiya</option>
+          <option value="siyosat">Siyosat</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="newsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Sarlavha</th>
+              <th>Kategoriya</th>
+              <th>Sana</th>
+              <th>Ko'rishlar</th>
+              <th>Amallar</th>
+            </tr>
+          </thead>
+          <tbody id="newsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== KUNLIK MA'LUMOT SECTION ===== -->
+    <section class="content-section" id="sec-daily">
+      <div class="page-header">
+        <h2>Kunlik Ma'lumot</h2>
+        <p>Bugungi foydali ma'lumotni tahrirlash</p>
+      </div>
+      <div class="form-card">
+        <div class="form-group">
+          <label><i class="fa-solid fa-heading"></i> Sarlavha</label>
+          <input type="text" id="dailyTitle" placeholder="Kunlik ma'lumot sarlavhasi..."/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fa-solid fa-tag"></i> Kategoriya</label>
+            <input type="text" id="dailyCategory" placeholder="Masalan: Himoya"/>
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-user"></i> Muallif</label>
+            <input type="text" id="dailyAuthor" placeholder="Muallif ismi"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-align-left"></i> Matn</label>
+          <textarea id="dailyContent" rows="10" placeholder="Kunlik ma'lumot matni..."></textarea>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-regular fa-clock"></i> O'qish vaqti</label>
+          <input type="text" id="dailyReadTime" placeholder="Masalan: 3 daqiqa"/>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" onclick="saveDaily()">
+            <i class="fa-solid fa-floppy-disk"></i> Saqlash
+          </button>
+          <button class="btn-outline" onclick="loadDailyForm()">
+            <i class="fa-solid fa-rotate-right"></i> Qayta yuklash
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OB-HAVO SECTION ===== -->
+    <section class="content-section" id="sec-weather">
+      <div class="page-header">
+        <h2>Ob-havo Sozlamalari</h2>
+        <p>OpenWeatherMap API sozlamalari</p>
+      </div>
+      <div class="form-card" style="max-width: 600px;">
+        <div class="form-group">
+          <label><i class="fa-solid fa-key"></i> API Kalit</label>
+          <input type="text" id="weatherApiKey" placeholder="OpenWeatherMap API kalitingiz..."/>
+          <small style="color:#8b949e; margin-top:6px; display:block;">
+            <a href="https://openweathermap.org/api" target="_blank" style="color:#2ecc71">openweathermap.org</a> dan bepul API kalit olishingiz mumkin
+          </small>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-location-dot"></i> Standart shahar</label>
+          <input type="text" id="weatherCity" placeholder="Bandixon"/>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" onclick="saveWeatherSettings()">
+            <i class="fa-solid fa-floppy-disk"></i> Saqlash
+          </button>
+          <button class="btn-outline" onclick="testWeatherApi()">
+            <i class="fa-solid fa-vial"></i> Test qilish
+          </button>
+        </div>
+        <div id="weatherTestResult" style="margin-top:16px; display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ===== SOZLAMALAR SECTION ===== -->
+    <section class="content-section" id="sec-settings">
+      <div class="page-header">
+        <h2>Sozlamalar</h2>
+        <p>Admin panel sozlamalari</p>
+      </div>
+      <div class="settings-grid">
+        <div class="form-card">
+          <h3 style="margin-bottom:20px;"><i class="fa-solid fa-user-shield" style="color:#2ecc71"></i> Admin ma'lumotlari</h3>
+          <div class="form-group">
+            <label>Foydalanuvchi nomi</label>
+            <input type="text" id="setUsername" placeholder="admin"/>
+          </div>
+          <div class="form-group">
+            <label>Yangi parol</label>
+            <input type="password" id="setPassword" placeholder="••••••••"/>
+          </div>
+          <div class="form-group">
+            <label>Parolni tasdiqlash</label>
+            <input type="password" id="setPassword2" placeholder="••••••••"/>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="saveAdminSettings()">
+              <i class="fa-solid fa-floppy-disk"></i> Saqlash
+            </button>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3 style="margin-bottom:20px;"><i class="fa-solid fa-globe" style="color:#2ecc71"></i> Sayt sozlamalari</h3>
+          <div class="form-group">
+            <label>Sayt nomi</label>
+            <input type="text" id="setSiteName" value="Bandixon Himoya"/>
+          </div>
+          <div class="form-group">
+            <label>Sayt tavsifi</label>
+            <textarea id="setSiteDesc" rows="3">Har kuni yangi ma'lumot, ob-havo va yangiliklar</textarea>
+          </div>
+          <div class="form-group">
+            <label>Telegram kanal</label>
+            <input type="text" id="setTelegram" placeholder="@bandixon_himoya"/>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="saveSiteSettings()">
+              <i class="fa-solid fa-floppy-disk"></i> Saqlash
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main-wrap -->
+
+  <!-- ===== NEWS MODAL ===== -->
+  <div class="modal-overlay" id="newsModal" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle"><i class="fa-solid fa-plus"></i> Yangi Yangilik</h3>
+        <button class="modal-close" onclick="closeNewsModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="modalNewsId"/>
+        <div class="form-group">
+          <label><i class="fa-solid fa-heading"></i> Sarlavha *</label>
+          <input type="text" id="modalTitle2" placeholder="Yangilik sarlavhasi..."/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fa-solid fa-tag"></i> Kategoriya *</label>
+            <select id="modalCat">
+              <option value="himoya">Himoya</option>
+              <option value="jamiyat">Jamiyat</option>
+              <option value="texnologiya">Texnologiya</option>
+              <option value="siyosat">Siyosat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-icons"></i> Emoji</label>
+            <input type="text" id="modalEmoji" placeholder="📰" maxlength="4"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-align-left"></i> Qisqacha *</label>
+          <textarea id="modalSummary" rows="3" placeholder="Yangilik qisqacha mazmuni..."></textarea>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-file-lines"></i> To'liq matn</label>
+          <textarea id="modalContent" rows="6" placeholder="Yangilik to'liq matni..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeNewsModal()">Bekor qilish</button>
+        <button class="btn-primary" onclick="saveNews()">
+          <i class="fa-solid fa-floppy-disk"></i> Saqlash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DELETE CONFIRM ===== -->
+  <div class="modal-overlay" id="deleteModal" onclick="closeModalOutside(event)">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-triangle-exclamation" style="color:#e74c3c"></i> O'chirish</h3>
+        <button class="modal-close" onclick="document.getElementById('deleteModal').classList.remove('open')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Bu yangilikni o'chirishni xohlaysizmi? Bu amalni qaytarib bo'lmaydi.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="document.getElementById('deleteModal').classList.remove('open')">Bekor qilish</button>
+        <button class="btn-danger" id="confirmDeleteBtn">
+          <i class="fa-solid fa-trash"></i> O'chirish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="adminToast"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bandixon — Himoya va Xavfsizlik</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== HERO HEADER ===== -->
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <img src="images/hero-bg.jpg" alt="Bandixon Hero" class="hero-bg" id="heroBg"/>
+    <nav class="navbar">
+      <div class="nav-logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Bandixon</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active"><i class="fa-solid fa-house"></i> Bosh sahifa</a></li>
+        <li><a href="#weather"><i class="fa-solid fa-cloud-sun"></i> Ob-havo</a></li>
+        <li><a href="#news"><i class="fa-solid fa-newspaper"></i> Yangiliklar</a></li>
+        <li><a href="#daily"><i class="fa-solid fa-calendar-day"></i> Kunlik</a></li>
+        <li><a href="#contact"><i class="fa-solid fa-envelope"></i> Aloqa</a></li>
+      </ul>
+      <button class="burger" id="burger">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+    <div class="hero-content" id="home">
+      <h1 class="hero-title">Bandixon <span>Himoya</span></h1>
+      <p class="hero-subtitle">Har kuni yangi ma'lumot, ob-havo va yangiliklar — barchasi bir joyda</p>
+      <div class="hero-btns">
+        <a href="#news" class="btn btn-primary"><i class="fa-solid fa-fire"></i> Yangiliklar</a>
+        <a href="#weather" class="btn btn-outline"><i class="fa-solid fa-cloud-sun-rain"></i> Ob-havo</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </header>
+
+  <!-- ===== TICKER (OXIRGI YANGILIKLAR) ===== -->
+  <div class="ticker-wrap">
+    <div class="ticker-label"><i class="fa-solid fa-bolt"></i> So'nggi:</div>
+    <div class="ticker-track" id="tickerTrack">
+      <span>Yuklanmoqda...</span>
+    </div>
+  </div>
+
+  <!-- ===== OB-HAVO ===== -->
+  <section class="section" id="weather">
+    <div class="container">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-cloud-sun"></i> Ob-havo</h2>
+        <p>Hozirgi va kelgusi kunlar ob-havosi</p>
+      </div>
+      <div class="weather-card" id="weatherCard">
+        <div class="weather-main">
+          <div class="weather-icon-big" id="weatherIcon">🌤️</div>
+          <div class="weather-info">
+            <h3 id="weatherCity">Bandixon</h3>
+            <div class="weather-temp" id="weatherTemp">--°C</div>
+            <div class="weather-desc" id="weatherDesc">Yuklanmoqda...</div>
+          </div>
+          <div class="weather-details">
+            <div class="w-detail"><i class="fa-solid fa-droplet"></i><span id="weatherHumidity">--%</span><small>Namlik</small></div>
+            <div class="w-detail"><i class="fa-solid fa-wind"></i><span id="weatherWind">-- m/s</span><small>Shamol</small></div>
+            <div class="w-detail"><i class="fa-solid fa-eye"></i><span id="weatherFeels">--°C</span><small>His qilinadi</small></div>
+          </div>
+        </div>
+        <div class="forecast" id="forecast"></div>
+      </div>
+      <div class="weather-search">
+        <input type="text" id="cityInput" placeholder="Shahar nomini kiriting..." />
+        <button onclick="searchWeather()"><i class="fa-solid fa-magnifying-glass"></i> Qidirish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== YANGILIKLAR ===== -->
+  <section class="section section-dark" id="news">
+    <div class="container">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-newspaper"></i> Kunlik Yangiliklar</h2>
+        <p>Har kuni yangilanadigann so'nggi xabarlar</p>
+      </div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab active" data-cat="all">Barchasi</button>
+        <button class="tab" data-cat="himoya">Himoya</button>
+        <button class="tab" data-cat="jamiyat">Jamiyat</button>
+        <button class="tab" data-cat="texnologiya">Texnologiya</button>
+        <button class="tab" data-cat="siyosat">Siyosat</button>
+      </div>
+      <div class="news-grid" id="newsGrid">
+        <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Yuklanmoqda...</div>
+      </div>
+      <div class="load-more-wrap">
+        <button class="btn btn-primary" id="loadMoreBtn" onclick="loadMoreNews()">
+          <i class="fa-solid fa-plus"></i> Ko'proq ko'rsatish
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KUNLIK MA'LUMOT ===== -->
+  <section class="section" id="daily">
+    <div class="container">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-lightbulb"></i> Kunlik Ma'lumot</h2>
+        <p>Bugungi foydali ma'lumot va bilim</p>
+      </div>
+      <div class="daily-card" id="dailyCard">
+        <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Yuklanmoqda...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATISTIKA ===== -->
+  <section class="section section-dark stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <i class="fa-solid fa-newspaper"></i>
+          <div class="stat-num" id="statNews">0</div>
+          <div class="stat-label">Jami yangiliklar</div>
+        </div>
+        <div class="stat-item">
+          <i class="fa-solid fa-users"></i>
+          <div class="stat-num">1,240+</div>
+          <div class="stat-label">Kunlik o'quvchilar</div>
+        </div>
+        <div class="stat-item">
+          <i class="fa-solid fa-calendar-check"></i>
+          <div class="stat-num" id="statDays">0</div>
+          <div class="stat-label">Ish kunlari</div>
+        </div>
+        <div class="stat-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Ishonchli ma'lumot</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ALOQA ===== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-envelope"></i> Aloqa</h2>
+        <p>Savollaringiz bormi? Bizga yozing!</p>
+      </div>
+      <div class="contact-wrap">
+        <form class="contact-form" id="contactForm" onsubmit="sendContact(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fa-solid fa-user"></i> Ismingiz</label>
+              <input type="text" placeholder="Ismingizni kiriting" required />
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-envelope"></i> Email</label>
+              <input type="email" placeholder="email@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-message"></i> Xabar</label>
+            <textarea placeholder="Xabaringizni yozing..." rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-solid fa-paper-plane"></i> Yuborish
+          </button>
+        </form>
+        <div class="contact-info">
+          <div class="c-info-item"><i class="fa-solid fa-location-dot"></i><span>Bandixon tumani, O'zbekiston</span></div>
+          <div class="c-info-item"><i class="fa-brands fa-telegram"></i><span>@bandixon_himoya</span></div>
+          <div class="c-info-item"><i class="fa-solid fa-phone"></i><span>+998 XX XXX XX XX</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Bandixon Himoya</span>
+          <p>Har kuni yangi ma'lumot, ob-havo va yangiliklar</p>
+        </div>
+        <div class="footer-links">
+          <h4>Sahifalar</h4>
+          <a href="#home">Bosh sahifa</a>
+          <a href="#weather">Ob-havo</a>
+          <a href="#news">Yangiliklar</a>
+          <a href="#daily">Kunlik</a>
+        </div>
+        <div class="footer-social">
+          <h4>Ijtimoiy tarmoqlar</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Bandixon Himoya. Barcha huquqlar himoyalangan.</p>
+        <a href="../admin/index.html" class="admin-link"><i class="fa-solid fa-lock"></i> Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/news.js"></script>
+</body>
+</html>
