@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandixon tumani O'simliklar karantini va himoyasi bo'limi</title>
+    <meta name="description" content="Bandixon tumani O'simliklar karantini va himoyasi bo'limi rasmiy sayti">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="header-top">
+        <div class="container">
+            <span>📍 Bandixon tumani, Navoiy viloyati</span>
+            <div>
+                <a href="tel:+998956870-21-22">📞 +998 95 870 21 22</a>
+                <a href="mailto:bandixon.himoya@mail.uz">✉️ bandixon.himoya@mail.uz</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-main">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">🌿</div>
+                <div class="logo-text">
+                    <h1>Bandixon tumani O'simliklar<br>karantini va himoyasi bo'limi</h1>
+                    <p>Rasmiy axborot portali — bandixon.himoya.uz</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <div class="header-date" id="current-date">Yuklanmoqda...</div>
+                <div class="header-time" id="current-time">00:00:00</div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <ul id="nav-list">
+                <li><a href="index.html" class="active">🏠 Bosh sahifa</a></li>
+                <li><a href="pages/yangiliklar.html">📰 Yangiliklar</a></li>
+                <li><a href="pages/hujjatlar.html">📄 Hujjatlar</a></li>
+                <li><a href="pages/seminarlar.html">🎓 Seminarlar</a></li>
+                <li><a href="pages/monitoring.html">📊 Monitoring</a></li>
+                <li><a href="pages/galereya.html">🖼️ Galereya</a></li>
+                <li><a href="pages/murojaat.html">✉️ Murojaat</a></li>
+                <li><a href="pages/aloqa.html">📞 Aloqa</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">🌿 Bandixon.himoya.uz</div>
+            <h2>Fitosanitar xavfsizlik,<br>dala nazorati va<br>jamoatchilik uchun<br>ochiq axborot maydoni</h2>
+            <p>Saytda tumandagi yangiliklar, hujjatlar, dala monitoring natijalari, seminarlar va fuqarolar murojaatlari uchun qulay bo'limlar joylashtirilgan.</p>
+            <div class="hero-buttons">
+                <a href="pages/murojaat.html" class="btn-primary">✉️ Murojaat yuborish</a>
+                <a href="pages/yangiliklar.html" class="btn-outline">📰 So'nggi yangiliklar</a>
+            </div>
+        </div>
+
+        <!-- Ob-havo widget -->
+        <div class="weather-widget">
+            <div class="weather-header">
+                <div>
+                    <div class="weather-title">🌤️ Ob-havo</div>
+                    <div class="weather-location">Bandixon tumani</div>
+                </div>
+                <div class="weather-tabs">
+                    <button class="weather-tab active" onclick="toggleWeatherDay('today')">Bugun</button>
+                    <button class="weather-tab" onclick="toggleWeatherDay('tomorrow')">Ertaga</button>
+                </div>
+            </div>
+
+            <div class="weather-main">
+                <div class="weather-icon-big" id="weather-icon">☀️</div>
+                <div>
+                    <div class="weather-temp" id="weather-temp">+24°C</div>
+                    <div class="weather-desc" id="weather-desc">Quyoshli</div>
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <span class="weather-detail-item" id="weather-humidity">💧 Namlik: 42%</span>
+                <span class="weather-detail-item" id="weather-wind">💨 Shamol: 8 km/h</span>
+                <span class="weather-detail-item" id="weather-pressure">📊 Bosim: 1012 hPa</span>
+            </div>
+
+            <div class="weather-sun">
+                <div class="sun-item">
+                    <div class="sun-label">🌅 Quyosh chiqishi</div>
+                    <div class="sun-time" id="weather-sunrise">06:12</div>
+                </div>
+                <div class="sun-item">
+                    <div class="sun-label">🌇 Quyosh botishi</div>
+                    <div class="sun-time" id="weather-sunset">18:41</div>
+                </div>
+            </div>
+
+            <div class="weather-hourly" id="weather-hourly">
+                <div class="hourly-item">
+                    <div class="hourly-time">09:00</div>
+                    <div class="hourly-icon">☀️</div>
+                    <div class="hourly-temp">+18°C</div>
+                </div>
+                <div class="hourly-item">
+                    <div class="hourly-time">12:00</div>
+                    <div class="hourly-icon">☀️</div>
+                    <div class="hourly-temp">+24°C</div>
+                </div>
+                <div class="hourly-item">
+                    <div class="hourly-time">15:00</div>
+                    <div class="hourly-icon">☀️</div>
+                    <div class="hourly-temp">+27°C</div>
+                </div>
+                <div class="hourly-item">
+                    <div class="hourly-time">18:00</div>
+                    <div class="hourly-icon">🌆</div>
+                    <div class="hourly-temp">+23°C</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STATISTIKA ===== -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card" onclick="location.href='pages/yangiliklar.html'">
+                <div class="stat-number" data-count="48" id="stat-news">0</div>
+                <div class="stat-label">📰 Yangiliklar</div>
+            </div>
+            <div class="stat-card" onclick="location.href='pages/hujjatlar.html'">
+                <div class="stat-number" data-count="32" id="stat-docs">0</div>
+                <div class="stat-label">📄 Hujjatlar</div>
+            </div>
+            <div class="stat-card" onclick="location.href='pages/seminarlar.html'">
+                <div class="stat-number" data-count="15" id="stat-seminars">0</div>
+                <div class="stat-label">🎓 Seminarlar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-count="22" id="stat-mahalla">0</div>
+                <div class="stat-label">🏘️ Mahallalar</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== KUNLIK MA'LUMOT ===== -->
+<div class="container">
+    <div id="daily-fact"></div>
+</div>
+
+<!-- ===== SO'NGGI YANGILIKLAR ===== -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">So'nggi yangiliklar</h2>
+            <a href="pages/yangiliklar.html" class="section-link">Barchasini ko'rish →</a>
+        </div>
+        <div class="news-grid" id="news-container">
+            <!-- JS orqali yuklanadi -->
+            <div class="loading"><div class="spinner"></div> Yuklanmoqda...</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MAHALLALAR VA ALOQA ===== -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="info-grid">
+
+            <div class="info-card">
+                <div class="info-card-title">🏘️ 22 mahalla qamrovi</div>
+                <div class="mahalla-tags">
+                    <span class="mahalla-tag">Bandixon</span>
+                    <span class="mahalla-tag">Beklar</span>
+                    <span class="mahalla-tag">Boshbuloq</span>
+                    <span class="mahalla-tag">Chinor</span>
+                    <span class="mahalla-tag">Do'stlik</span>
+                    <span class="mahalla-tag">Yangi hayot</span>
+                    <span class="mahalla-tag">Gulzor</span>
+                    <span class="mahalla-tag">Istiqbol</span>
+                    <span class="mahalla-tag">Madaniyat</span>
+                    <span class="mahalla-tag">Musiqа</span>
+                    <span class="mahalla-tag">Mustaqillik</span>
+                    <span class="mahalla-tag">Navbahor</span>
+                    <span class="mahalla-tag">Obod</span>
+                    <span class="mahalla-tag">Oltin vodiy</span>
+                    <span class="mahalla-tag">Tinchlik</span>
+                    <span class="mahalla-tag">Bog'ishamol</span>
+                    <span class="mahalla-tag">Saodat</span>
+                    <span class="mahalla-tag">Hamkorlik</span>
+                    <span class="mahalla-tag">Bahor</span>
+                    <span class="mahalla-tag">Yulduz</span>
+                    <span class="mahalla-tag">Nishon</span>
+                    <span class="mahalla-tag">Zarbdor</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-title">📞 Mas'ul shaxslar</div>
+                <ul class="contact-list">
+                    <li>
+                        <span class="contact-name">Tuman AKT mutaxassisi</span>
+                        <span class="contact-phone">+998 95 870 21 22</span>
+                    </li>
+                    <li>
+                        <span class="contact-name">Tuman boshqarmasi</span>
+                        <span class="contact-phone">+998 95 848 04 05</span>
+                    </li>
+                    <li>
+                        <span class="contact-name">Karantin xizmati</span>
+                        <span class="contact-phone">+998 93 123 45 67</span>
+                    </li>
+                    <li>
+                        <span class="contact-name">Ishonch telefoni</span>
+                        <span class="contact-phone">+998 71 200 09 03</span>
+                    </li>
+                    <li>
+                        <a href="pages/aloqa.html" class="news-read-more" style="color:var(--primary)">Barcha aloqa ma'lumotlari →</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <div class="logo-icon">🌿</div>
+                    <h3>Bandixon tumani O'simliklar<br>karantini va himoyasi bo'limi</h3>
+                </div>
+                <p class="footer-desc">
+                    O'zbekiston Respublikasi O'simliklar karantini va himoyasi agentligi
+                    Bandixon tuman bo'limi rasmiy axborot portali.
+                </p>
+                <div class="footer-social">
+                    <div class="social-btn" title="Telegram">✈️</div>
+                    <div class="social-btn" title="Facebook">📘</div>
+                    <div class="social-btn" title="Instagram">📸</div>
+                    <div class="social-btn" title="YouTube">▶️</div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-heading">Sahifalar</h4>
+                <ul class="footer-links">
+                    <li><a href="pages/yangiliklar.html">→ Yangiliklar</a></li>
+                    <li><a href="pages/hujjatlar.html">→ Hujjatlar</a></li>
+                    <li><a href="pages/seminarlar.html">→ Seminarlar</a></li>
+                    <li><a href="pages/monitoring.html">→ Monitoring</a></li>
+                    <li><a href="pages/galereya.html">→ Galereya</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-heading">Xizmatlar</h4>
+                <ul class="footer-links">
+                    <li><a href="pages/murojaat.html">→ Murojaat yuborish</a></li>
+                    <li><a href="pages/hujjatlar.html">→ Me'yoriy hujjatlar</a></li>
+                    <li><a href="pages/monitoring.html">→ Dala monitoringi</a></li>
+                    <li><a href="#">→ Ruxsatnomalar</a></li>
+                    <li><a href="#">→ Karantin tekshiruvi</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-heading">Aloqa</h4>
+                <ul class="footer-links">
+                    <li><a href="#">📍 Bandixon tumani, Navoiy viloyati</a></li>
+                    <li><a href="tel:+998956870-21-22">📞 +998 95 870 21 22</a></li>
+                    <li><a href="mailto:bandixon.himoya@mail.uz">✉️ bandixon.himoya@mail.uz</a></li>
+                    <li><a href="#">🕐 Du-Ju: 9:00 - 18:00</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="footer-bottom">
+            <span>© 2026 Bandixon tumani O'simliklar karantini va himoyasi bo'limi</span>
+            <span>Barcha huquqlar himoyalangan</span>
+        </div>
+    </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scroll-top" onclick="scrollToTop()">↑</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

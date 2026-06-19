@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hujjatlar — Bandixon.himoya.uz</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-top"><div class="container"><span>📍 Bandixon tumani, Navoiy viloyati</span><div><a href="tel:+998956870-21-22">📞 +998 95 870 21 22</a></div></div></div>
+    <div class="header-main"><div class="container">
+        <div class="logo"><div class="logo-icon">🌿</div><div class="logo-text"><h1>Bandixon tumani O'simliklar karantini va himoyasi bo'limi</h1><p>Rasmiy axborot portali</p></div></div>
+        <div class="header-info"><div class="header-date" id="current-date"></div><div class="header-time" id="current-time">00:00:00</div></div>
+    </div></div>
+    <nav class="navbar"><div class="container">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        <ul id="nav-list">
+            <li><a href="../index.html">🏠 Bosh sahifa</a></li>
+            <li><a href="yangiliklar.html">📰 Yangiliklar</a></li>
+            <li><a href="hujjatlar.html" class="active">📄 Hujjatlar</a></li>
+            <li><a href="seminarlar.html">🎓 Seminarlar</a></li>
+            <li><a href="monitoring.html">📊 Monitoring</a></li>
+            <li><a href="galereya.html">🖼️ Galereya</a></li>
+            <li><a href="murojaat.html">✉️ Murojaat</a></li>
+            <li><a href="aloqa.html">📞 Aloqa</a></li>
+        </ul>
+    </div></nav>
+</header>
+
+<div class="page-header">
+    <div class="container">
+        <h1>📄 Hujjatlar</h1>
+        <div class="breadcrumb"><a href="../index.html">Bosh sahifa</a> / <span>Hujjatlar</span></div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterDocs('all',this)">Barchasi</button>
+            <button class="filter-btn" onclick="filterDocs('Qonun',this)">Qonunlar</button>
+            <button class="filter-btn" onclick="filterDocs('Buyruq',this)">Buyruqlar</button>
+            <button class="filter-btn" onclick="filterDocs('Yo\'riqnoma',this)">Yo'riqnomalar</button>
+            <button class="filter-btn" onclick="filterDocs('Hisobot',this)">Hisobotlar</button>
+        </div>
+
+        <div class="docs-grid" id="docs-list"></div>
+    </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Bandixon tumani O'simliklar karantini va himoyasi bo'limi</span></div></div></footer>
+<button class="scroll-top" id="scroll-top" onclick="scrollToTop()">↑</button>
+<script src="../js/main.js"></script>
+<script>
+const allDocs = [
+    { id:1, title:"O'simliklar karantini to'g'risida Qonun", type:"Qonun", date:"2023-01-15", size:"245 KB", emoji:"⚖️", desc:"O'zbekiston Respublikasining O'simliklar karantini to'g'risidagi qonuni." },
+    { id:2, title:"Fitosanitar nazorat tartib-qoidalari", type:"Yo'riqnoma", date:"2024-03-20", size:"180 KB", emoji:"📋", desc:"Fitosanitar nazorat o'tkazish bo'yicha rasmiy tartib-qoidalar." },
+    { id:3, title:"Pestitsidlar ro'yxati 2026", type:"Buyruq", date:"2026-01-10", size:"320 KB", emoji:"🔬", desc:"2026-yilda ruxsat etilgan pestitsidlar va agrokimyoviy vositalar ro'yxati." },
+    { id:4, title:"2025-yil yillik hisobot", type:"Hisobot", date:"2026-02-01", size:"512 KB", emoji:"📊", desc:"2025-yil davomida tuman bo'limi tomonidan amalga oshirilgan ishlar hisoboti." },
+    { id:5, title:"Karantin zonasida ishlash qoidalari", type:"Yo'riqnoma", date:"2025-06-01", size:"156 KB", emoji:"🚧", desc:"Karantin hududlarida xavfsiz ishlash bo'yicha yo'riqnoma." },
+    { id:6, title:"Hasharotlarni biologik nazorat qilish", type:"Yo'riqnoma", date:"2025-09-15", size:"210 KB", emoji:"🦋", desc:"Foydali hasharotlardan foydalanib zararkunandalarni nazorat qilish usullari." },
+    { id:7, title:"Tuman monitoring bo'yicha buyruq", type:"Buyruq", date:"2026-04-05", size:"98 KB", emoji:"📝", desc:"2026-yilgi dala monitoringi jadvalini tasdiqlash to'g'risida buyruq." },
+    { id:8, title:"Import-eksport fitosanitar talablari", type:"Qonun", date:"2024-11-20", size:"430 KB", emoji:"🌍", desc:"O'simlik mahsulotlarini import va eksport qilishda fitosanitar talablar." },
+];
+
+let filter = 'all';
+function filterDocs(cat, btn) {
+    filter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+}
+function render() {
+    const list = filter==='all' ? allDocs : allDocs.filter(d=>d.type===filter);
+    document.getElementById('docs-list').innerHTML = list.map(d=>`
+        <div class="doc-card fade-in">
+            <div class="doc-icon">${d.emoji}</div>
+            <div class="doc-body">
+                <span class="doc-type">${d.type}</span>
+                <h3 class="doc-title">${d.title}</h3>
+                <p class="doc-desc">${d.desc}</p>
+                <div class="doc-footer">
+                    <span>📅 ${formatDate(d.date)}</span>
+                    <span>📁 ${d.size}</span>
+                    <a href="#" class="btn-download" onclick="alert('Hujjat yuklanmoqda...')">⬇️ Yuklab olish</a>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+document.addEventListener('DOMContentLoaded',()=>{ updateClock(); render(); });
+</script>
+</body>
+</html>

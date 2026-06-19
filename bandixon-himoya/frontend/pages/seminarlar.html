@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminarlar — Bandixon.himoya.uz</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-top"><div class="container"><span>📍 Bandixon tumani, Navoiy viloyati</span><div><a href="tel:+998956870-21-22">📞 +998 95 870 21 22</a></div></div></div>
+    <div class="header-main"><div class="container">
+        <div class="logo"><div class="logo-icon">🌿</div><div class="logo-text"><h1>Bandixon tumani O'simliklar karantini va himoyasi bo'limi</h1><p>Rasmiy axborot portali</p></div></div>
+        <div class="header-info"><div class="header-date" id="current-date"></div><div class="header-time" id="current-time">00:00:00</div></div>
+    </div></div>
+    <nav class="navbar"><div class="container">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        <ul id="nav-list">
+            <li><a href="../index.html">🏠 Bosh sahifa</a></li>
+            <li><a href="yangiliklar.html">📰 Yangiliklar</a></li>
+            <li><a href="hujjatlar.html">📄 Hujjatlar</a></li>
+            <li><a href="seminarlar.html" class="active">🎓 Seminarlar</a></li>
+            <li><a href="monitoring.html">📊 Monitoring</a></li>
+            <li><a href="galereya.html">🖼️ Galereya</a></li>
+            <li><a href="murojaat.html">✉️ Murojaat</a></li>
+            <li><a href="aloqa.html">📞 Aloqa</a></li>
+        </ul>
+    </div></nav>
+</header>
+
+<div class="page-header">
+    <div class="container">
+        <h1>🎓 Seminarlar va tadbirlar</h1>
+        <div class="breadcrumb"><a href="../index.html">Bosh sahifa</a> / <span>Seminarlar</span></div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        <!-- Kelgusi seminar -->
+        <div class="upcoming-seminar">
+            <div class="upcoming-badge">🔔 Kelgusi tadbir</div>
+            <h2>Biologik vositalar qo'llash bo'yicha treninng</h2>
+            <div class="upcoming-details">
+                <span>📅 25-iyun, 2026</span>
+                <span>🕙 10:00</span>
+                <span>📍 Bandixon tuman hokimligi majlis zali</span>
+                <span>👥 Dehqonlar va fermerlar uchun</span>
+            </div>
+            <a href="murojaat.html" class="btn-primary" style="display:inline-flex;margin-top:12px">✍️ Ro'yxatdan o'tish</a>
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-bar" style="margin-top:30px">
+            <button class="filter-btn active" onclick="filterSem('all',this)">Barchasi</button>
+            <button class="filter-btn" onclick="filterSem('kelgusi',this)">Kelgusi</button>
+            <button class="filter-btn" onclick="filterSem('o\'tkazilgan',this)">O'tkazilgan</button>
+        </div>
+
+        <div class="seminars-grid" id="seminars-list"></div>
+    </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Bandixon tumani O'simliklar karantini va himoyasi bo'limi</span></div></div></footer>
+<button class="scroll-top" id="scroll-top" onclick="scrollToTop()">↑</button>
+<script src="../js/main.js"></script>
+<script>
+const seminars = [
+    { id:1, title:"Biologik vositalar qo'llash trenigi", date:"2026-06-25", time:"10:00", place:"Tuman hokimligi", participants:60, status:"kelgusi", emoji:"🌱", desc:"Biologik pestitsidlar va foydali hasharotlarni qo'llash bo'yicha amaliy trening." },
+    { id:2, title:"Fitosanitar nazorat usullari", date:"2026-07-10", time:"09:00", place:"Bandixon AKT binosi", participants:40, status:"kelgusi", emoji:"🔬", desc:"Fitosanitar tekshiruvlarni o'tkazish usullari va asbob-uskunalardan foydalanish." },
+    { id:3, title:"O'simliklarni himoya qilish seminari", date:"2026-06-10", time:"10:00", place:"Bandixon qishloq kengashi", participants:120, status:"o'tkazilgan", emoji:"🌿", desc:"Dehqonlar uchun o'simliklarni zararkunandalardan himoya qilish usullari." },
+    { id:4, title:"Karantin o'simliklari bilan kurashish", date:"2026-05-20", time:"09:30", place:"Tuman madaniyat uyi", participants:85, status:"o'tkazilgan", emoji:"🚧", desc:"Karantin o'simliklarini aniqlash va yo'q qilish usullari bo'yicha seminar." },
+    { id:5, title:"Zamonaviy agrotexnologiyalar", date:"2026-04-15", time:"11:00", place:"Bandixon AKT binosi", participants:95, status:"o'tkazilgan", emoji:"🏭", desc:"Zamonaviy agrotexnologiyalar va ularni qo'llash imkoniyatlari." },
+    { id:6, title:"Suv va tuproq muhofazasi", date:"2026-03-10", time:"10:00", place:"Tuman hokimligi", participants:70, status:"o'tkazilgan", emoji:"💧", desc:"Tuproq va suv resurslarini muhofaza qilish bo'yicha o'quv seminari." },
+];
+
+let filter='all';
+function filterSem(cat,btn){
+    filter=cat;
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+}
+function render(){
+    const list=filter==='all'?seminars:seminars.filter(s=>s.status===filter);
+    document.getElementById('seminars-list').innerHTML=list.map(s=>`
+        <div class="seminar-card fade-in ${s.status==='kelgusi'?'upcoming':''}">
+            <div class="seminar-emoji">${s.emoji}</div>
+            <div class="seminar-body">
+                <div class="seminar-status ${s.status==='kelgusi'?'status-upcoming':'status-done'}">${s.status==='kelgusi'?'📅 Rejalashtirilgan':'✅ O\'tkazilgan'}</div>
+                <h3 class="seminar-title">${s.title}</h3>
+                <p class="seminar-desc">${s.desc}</p>
+                <div class="seminar-meta">
+                    <span>📅 ${formatDate(s.date)}</span>
+                    <span>🕙 ${s.time}</span>
+                    <span>📍 ${s.place}</span>
+                    <span>👥 ${s.participants} ishtirokchi</span>
+                </div>
+                ${s.status==='kelgusi'?`<a href="murojaat.html" class="btn-primary" style="display:inline-flex;margin-top:12px;padding:8px 18px;font-size:13px">✍️ Ro'yxatdan o'tish</a>`:''}
+            </div>
+        </div>
+    `).join('');
+}
+document.addEventListener('DOMContentLoaded',()=>{ updateClock(); render(); });
+</script>
+</body>
+</html>

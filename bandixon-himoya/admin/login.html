@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Kirish | Bandixon.himoya.uz</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a5c1a 0%, #2d7a2d 50%, #1a2e1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .login-logo {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .login-logo .icon {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .login-logo h1 {
+            font-size: 16px;
+            color: #1a5c1a;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+        .login-logo p {
+            font-size: 13px;
+            color: #888;
+        }
+        .admin-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2d7a2d;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            color: #333;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2d7a2d;
+            box-shadow: 0 0 0 3px rgba(45,122,45,0.1);
+        }
+        .password-wrap {
+            position: relative;
+        }
+        .toggle-pass {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #888;
+            padding: 4px;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #2d7a2d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            margin-top: 4px;
+        }
+        .btn-login:hover { background: #1a5c1a; transform: translateY(-1px); }
+        .btn-login:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        .error-msg {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+        .back-link a {
+            color: #2d7a2d;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .back-link a:hover { text-decoration: underline; }
+        .hint {
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #888;
+            margin-top: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="login-card">
+    <div class="login-logo">
+        <span class="icon">🌿</span>
+        <h1>Bandixon tumani O'simliklar<br>karantini va himoyasi bo'limi</h1>
+        <p>Rasmiy axborot portali</p>
+        <span class="admin-badge">🔐 Admin Panel</span>
+    </div>
+
+    <div class="error-msg" id="error-msg">
+        ❌ <span id="error-text">Noto'g'ri login yoki parol</span>
+    </div>
+
+    <form onsubmit="doLogin(event)">
+        <div class="form-group">
+            <label>👤 Login</label>
+            <input type="text" id="username" placeholder="admin" required autocomplete="username">
+        </div>
+        <div class="form-group">
+            <label>🔑 Parol</label>
+            <div class="password-wrap">
+                <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                <button type="button" class="toggle-pass" onclick="togglePass()">👁️</button>
+            </div>
+        </div>
+        <button type="submit" class="btn-login" id="login-btn">🔐 Kirish</button>
+    </form>
+
+    <div class="hint">💡 Standart: admin / bandixon2026</div>
+
+    <div class="back-link">
+        <a href="../index.html">← Saytga qaytish</a>
+    </div>
+</div>
+
+<script>
+function togglePass() {
+    const inp = document.getElementById('password');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+async function doLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('login-btn');
+    const errEl = document.getElementById('error-msg');
+    btn.textContent = '⏳ Tekshirilmoqda...';
+    btn.disabled = true;
+    errEl.style.display = 'none';
+
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    try {
+        const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+            localStorage.setItem('admin_token', data.token);
+            window.location.href = '/admin/dashboard.html';
+        } else {
+            showError(data.error || "Noto'g'ri ma'lumotlar");
+        }
+    } catch {
+        // Demo rejim - server ishlamasa
+        if (username === 'admin' && password === 'bandixon2026') {
+            localStorage.setItem('admin_token', 'demo_token_123');
+            window.location.href = 'dashboard.html';
+        } else {
+            showError("Noto'g'ri login yoki parol!");
+        }
+    }
+
+    btn.textContent = '🔐 Kirish';
+    btn.disabled = false;
+}
+
+function showError(msg) {
+    const el = document.getElementById('error-msg');
+    document.getElementById('error-text').textContent = msg;
+    el.style.display = 'flex';
+}
+
+// Allaqachon kirgan bo'lsa
+if (localStorage.getItem('admin_token')) {
+    window.location.href = 'dashboard.html';
+}
+</script>
+</body>
+</html>

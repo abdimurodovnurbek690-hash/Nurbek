@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galereya — Bandixon.himoya.uz</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-top"><div class="container"><span>📍 Bandixon tumani, Navoiy viloyati</span><div><a href="tel:+998956870-21-22">📞 +998 95 870 21 22</a></div></div></div>
+    <div class="header-main"><div class="container">
+        <div class="logo"><div class="logo-icon">🌿</div><div class="logo-text"><h1>Bandixon tumani O'simliklar karantini va himoyasi bo'limi</h1><p>Rasmiy axborot portali</p></div></div>
+        <div class="header-info"><div class="header-date" id="current-date"></div><div class="header-time" id="current-time">00:00:00</div></div>
+    </div></div>
+    <nav class="navbar"><div class="container">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        <ul id="nav-list">
+            <li><a href="../index.html">🏠 Bosh sahifa</a></li>
+            <li><a href="yangiliklar.html">📰 Yangiliklar</a></li>
+            <li><a href="hujjatlar.html">📄 Hujjatlar</a></li>
+            <li><a href="seminarlar.html">🎓 Seminarlar</a></li>
+            <li><a href="monitoring.html">📊 Monitoring</a></li>
+            <li><a href="galereya.html" class="active">🖼️ Galereya</a></li>
+            <li><a href="murojaat.html">✉️ Murojaat</a></li>
+            <li><a href="aloqa.html">📞 Aloqa</a></li>
+        </ul>
+    </div></nav>
+</header>
+
+<div class="page-header">
+    <div class="container">
+        <h1>🖼️ Galereya</h1>
+        <div class="breadcrumb"><a href="../index.html">Bosh sahifa</a> / <span>Galereya</span></div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterGallery('all',this)">Barchasi</button>
+            <button class="filter-btn" onclick="filterGallery('seminar',this)">Seminarlar</button>
+            <button class="filter-btn" onclick="filterGallery('dala',this)">Dala ishlari</button>
+            <button class="filter-btn" onclick="filterGallery('tadbir',this)">Tadbirlar</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+            <div class="lightbox-content" onclick="event.stopPropagation()">
+                <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+                <div class="lightbox-img" id="lightbox-img"></div>
+                <div class="lightbox-caption" id="lightbox-caption"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Bandixon tumani O'simliklar karantini va himoyasi bo'limi</span></div></div></footer>
+<button class="scroll-top" id="scroll-top" onclick="scrollToTop()">↑</button>
+<script src="../js/main.js"></script>
+<script>
+const photos = [
+    { id:1, emoji:"🌿", title:"Dala nazorati — Bandixon mahallasi", category:"dala", date:"2026-06-15" },
+    { id:2, emoji:"🎓", title:"Fitosanitar nazorat seminari", category:"seminar", date:"2026-06-10" },
+    { id:3, emoji:"🌾", title:"Bug'doy ekinlari monitoringi", category:"dala", date:"2026-06-08" },
+    { id:4, emoji:"🔬", title:"Laboratoriya tekshiruvlari", category:"dala", date:"2026-06-05" },
+    { id:5, emoji:"👨‍🌾", title:"Dehqonlar bilan uchrashув", category:"tadbir", date:"2026-05-28" },
+    { id:6, emoji:"🏆", title:"Eng yaxshi fermer taqdirlash", category:"tadbir", date:"2026-05-20" },
+    { id:7, emoji:"🌱", title:"Ko'chat ekish aksiyasi", category:"tadbir", date:"2026-05-15" },
+    { id:8, emoji:"🦋", title:"Foydali hasharotlar ko'rgazmasi", category:"seminar", date:"2026-05-10" },
+    { id:9, emoji:"🍎", title:"Bog' monitoringi — Gulzor", category:"dala", date:"2026-05-05" },
+    { id:10, emoji:"🚜", title:"Mexanizatsiyalashgan ishlov berish", category:"dala", date:"2026-04-25" },
+    { id:11, emoji:"📋", title:"Yillik hisobot taqdimoti", category:"tadbir", date:"2026-04-15" },
+    { id:12, emoji:"🌊", title:"Sug'orish tizimi tekshiruvi", category:"dala", date:"2026-04-10" },
+];
+
+let currentFilter = 'all';
+
+function filterGallery(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+}
+
+function render() {
+    const list = currentFilter === 'all' ? photos : photos.filter(p => p.category === currentFilter);
+    document.getElementById('gallery-grid').innerHTML = list.map(p => `
+        <div class="gallery-item fade-in" onclick="openLightbox('${p.emoji}','${p.title}','${formatDate(p.date)}')">
+            <div class="gallery-img">${p.emoji}</div>
+            <div class="gallery-overlay">
+                <div class="gallery-title">${p.title}</div>
+                <div class="gallery-date">📅 ${formatDate(p.date)}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function openLightbox(emoji, title, date) {
+    document.getElementById('lightbox-img').textContent = emoji;
+    document.getElementById('lightbox-caption').innerHTML = `<strong>${title}</strong><br><small>📅 ${date}</small>`;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('DOMContentLoaded', () => { updateClock(); render(); });
+</script>
+</body>
+</html>

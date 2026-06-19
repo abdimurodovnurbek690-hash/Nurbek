@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangiliklar — Bandixon.himoya.uz</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-top">
+        <div class="container">
+            <span>📍 Bandixon tumani, Navoiy viloyati</span>
+            <div>
+                <a href="tel:+998956870-21-22">📞 +998 95 870 21 22</a>
+                <a href="mailto:bandixon.himoya@mail.uz">✉️ bandixon.himoya@mail.uz</a>
+            </div>
+        </div>
+    </div>
+    <div class="header-main">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">🌿</div>
+                <div class="logo-text">
+                    <h1>Bandixon tumani O'simliklar<br>karantini va himoyasi bo'limi</h1>
+                    <p>Rasmiy axborot portali — bandixon.himoya.uz</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <div class="header-date" id="current-date">Yuklanmoqda...</div>
+                <div class="header-time" id="current-time">00:00:00</div>
+            </div>
+        </div>
+    </div>
+    <nav class="navbar">
+        <div class="container">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <ul id="nav-list">
+                <li><a href="../index.html">🏠 Bosh sahifa</a></li>
+                <li><a href="yangiliklar.html" class="active">📰 Yangiliklar</a></li>
+                <li><a href="hujjatlar.html">📄 Hujjatlar</a></li>
+                <li><a href="seminarlar.html">🎓 Seminarlar</a></li>
+                <li><a href="monitoring.html">📊 Monitoring</a></li>
+                <li><a href="galereya.html">🖼️ Galereya</a></li>
+                <li><a href="murojaat.html">✉️ Murojaat</a></li>
+                <li><a href="aloqa.html">📞 Aloqa</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <div class="container">
+        <h1>📰 Yangiliklar</h1>
+        <div class="breadcrumb">
+            <a href="../index.html">Bosh sahifa</a> / <span>Yangiliklar</span>
+        </div>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<section class="section">
+    <div class="container">
+        <!-- Filter -->
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterNews('all', this)">Barchasi</button>
+            <button class="filter-btn" onclick="filterNews('Yangilik', this)">Yangilik</button>
+            <button class="filter-btn" onclick="filterNews('Ogohlantirish', this)">Ogohlantirish</button>
+            <button class="filter-btn" onclick="filterNews('Seminar', this)">Seminar</button>
+            <button class="filter-btn" onclick="filterNews('Hisobot', this)">Hisobot</button>
+        </div>
+
+        <div class="news-grid" id="news-list">
+            <div class="loading"><div class="spinner"></div> Yuklanmoqda...</div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <span>© 2026 Bandixon tumani O'simliklar karantini va himoyasi bo'limi</span>
+            <span>Barcha huquqlar himoyalangan</span>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scroll-top" onclick="scrollToTop()">↑</button>
+<script src="../js/main.js"></script>
+<script>
+const allNews = [
+    { id:1, title:"O'simliklarni himoya qilish bo'yicha seminar o'tkazildi", text:"Bandixon tumanida dehqonlar o'rtasida fitosanitar nazorat bo'yicha amaliy seminar muvaffaqiyatli o'tkazildi. Seminar davomida 120 nafar dehqon qatnashdi.", category:"Seminar", date:"2026-06-19", emoji:"🌿" },
+    { id:2, title:"Yangi zarar beruvchi hasharot aniqlandi", text:"Tuman hududida bug'doy ekinlariga zarar beruvchi yangi tur hasharot aniqlandi va profilaktika choralari ko'rilmoqda.", category:"Ogohlantirish", date:"2026-06-18", emoji:"⚠️" },
+    { id:3, title:"Bahorgi karantin tadbirlari yakunlandi", text:"2026-yilgi bahorgi karantin tadbirlari muvaffaqiyatli yakunlandi. Jami 450 gektar yer tekshirildi va 12 ta karantin xavfi ob'ekti aniqlandi.", category:"Hisobot", date:"2026-06-17", emoji:"✅" },
+    { id:4, title:"Yangi pestitsidlar ro'yxati tasdiqlandi", text:"O'zbekiston Respublikasi tomonidan ruxsat etilgan yangi pestitsidlar va agrokimyoviy vositalar ro'yxati tasdiqlandi.", category:"Yangilik", date:"2026-06-15", emoji:"🔬" },
+    { id:5, title:"Dala monitoring natijalari e'lon qilindi", text:"May oyida o'tkazilgan dala monitoringi natijalari bo'yicha hisobot tayyorlandi. 8 ta mahallada tekshiruvlar o'tkazildi.", category:"Hisobot", date:"2026-06-12", emoji:"📊" },
+    { id:6, title:"Karantin o'simliklaridan ehtiyot bo'ling!", text:"Ambroziya va Partenium kabi karantin o'simliklarining tarqalishiga yo'l qo'ymaslik uchun tuman aholisiga murojaat.", category:"Ogohlantirish", date:"2026-06-10", emoji:"🚨" },
+    { id:7, title:"Fitosanitar sertifikat berish tartibi o'zgardi", text:"Mahsulotlarga fitosanitar sertifikat berish tartibi yangi qoidalarga muvofiq o'zgartirildi. Yangi tartib 2026-yil 1-iyuldan kuchga kiradi.", category:"Yangilik", date:"2026-06-08", emoji:"📜" },
+    { id:8, title:"Biologik vositalar qo'llash bo'yicha treninng", text:"Tumanchilar uchun biologik pestitsidlar va foydali hasharotlarni qo'llash bo'yicha amaliy trening o'tkaziladi.", category:"Seminar", date:"2026-06-05", emoji:"🎓" },
+    { id:9, title:"Tomatda kasallik aniqlandi — choralar ko'rildi", text:"Bir necha fermer xo'jaliklarida tomatning kech yorilishi kasalligi aniqlandi. Zudlik bilan profilaktika choralari ko'rildi.", category:"Ogohlantirish", date:"2026-06-01", emoji:"🍅" },
+];
+
+let currentFilter = 'all';
+let currentPage = 1;
+const perPage = 6;
+
+function filterNews(cat, btn) {
+    currentFilter = cat;
+    currentPage = 1;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPage();
+}
+
+function renderPage() {
+    const filtered = currentFilter === 'all' ? allNews : allNews.filter(n => n.category === currentFilter);
+    const start = (currentPage - 1) * perPage;
+    const page = filtered.slice(start, start + perPage);
+    const container = document.getElementById('news-list');
+    if (!page.length) { container.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#888;padding:40px">Yangilik topilmadi</p>'; return; }
+    container.innerHTML = page.map(item => `
+        <div class="news-card fade-in">
+            <div class="news-card-img">${item.emoji}</div>
+            <div class="news-card-body">
+                <span class="news-tag">${item.category}</span>
+                <h3 class="news-card-title">${item.title}</h3>
+                <p class="news-card-text">${item.text}</p>
+                <div class="news-card-footer">
+                    <span>📅 ${formatDate(item.date)}</span>
+                    <a href="#" class="news-read-more">Batafsil →</a>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    // Pagination
+    const totalPages = Math.ceil(filtered.length / perPage);
+    const pag = document.getElementById('pagination');
+    if (totalPages > 1) {
+        let html = '';
+        for (let i = 1; i <= totalPages; i++) {
+            html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+        }
+        pag.innerHTML = html;
+    } else {
+        pag.innerHTML = '';
+    }
+}
+
+function goPage(p) { currentPage = p; renderPage(); window.scrollTo({top:300,behavior:'smooth'}); }
+
+document.addEventListener('DOMContentLoaded', () => { updateClock(); renderPage(); });
+</script>
+</body>
+</html>

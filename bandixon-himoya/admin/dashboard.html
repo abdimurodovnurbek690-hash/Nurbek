@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Bandixon.himoya.uz</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">🌿</div>
+        <div class="sidebar-title">
+            <strong>Admin Panel</strong>
+            <span>Bandixon.himoya.uz</span>
+        </div>
+        <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <div class="nav-group">
+            <div class="nav-group-title">Asosiy</div>
+            <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('daily')">
+                <span class="nav-icon">💡</span> Kunlik Ma'lumot
+                <span class="nav-badge new" id="badge-daily"></span>
+            </a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Kontent</div>
+            <a href="#" class="nav-item" onclick="showSection('news')">
+                <span class="nav-icon">📰</span> Yangiliklar
+                <span class="nav-badge" id="badge-news"></span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('documents')">
+                <span class="nav-icon">📄</span> Hujjatlar
+                <span class="nav-badge" id="badge-docs"></span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('seminars')">
+                <span class="nav-icon">🎓</span> Seminarlar
+                <span class="nav-badge" id="badge-seminars"></span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('monitoring')">
+                <span class="nav-icon">📊</span> Monitoring
+                <span class="nav-badge" id="badge-monitoring"></span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('gallery')">
+                <span class="nav-icon">🖼️</span> Galereya
+            </a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Muloqot</div>
+            <a href="#" class="nav-item" onclick="showSection('murojaatlar')">
+                <span class="nav-icon">✉️</span> Murojaatlar
+                <span class="nav-badge danger" id="badge-murojaat"></span>
+            </a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Tizim</div>
+            <a href="#" class="nav-item" onclick="showSection('settings')">
+                <span class="nav-icon">⚙️</span> Sozlamalar
+            </a>
+            <a href="../frontend/index.html" target="_blank" class="nav-item">
+                <span class="nav-icon">🌐</span> Saytni ko'rish
+            </a>
+            <a href="#" class="nav-item danger" onclick="doLogout()">
+                <span class="nav-icon">🚪</span> Chiqish
+            </a>
+        </div>
+    </nav>
+</aside>
+
+<!-- Main -->
+<div class="main-wrap" id="main-wrap">
+
+    <!-- Top bar -->
+    <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-right">
+            <div class="admin-info">
+                <span class="admin-avatar">👨‍💼</span>
+                <span id="admin-name">Admin</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sections -->
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+        <section id="sec-dashboard" class="section-content active">
+            <div class="page-title">📊 Bosh sahifa</div>
+
+            <div class="stats-row">
+                <div class="stat-box blue"><div class="stat-box-icon">📰</div><div class="stat-box-num" id="s-news">0</div><div class="stat-box-label">Yangiliklar</div></div>
+                <div class="stat-box green"><div class="stat-box-icon">📄</div><div class="stat-box-num" id="s-docs">0</div><div class="stat-box-label">Hujjatlar</div></div>
+                <div class="stat-box orange"><div class="stat-box-icon">🎓</div><div class="stat-box-num" id="s-seminars">0</div><div class="stat-box-label">Seminarlar</div></div>
+                <div class="stat-box red"><div class="stat-box-icon">✉️</div><div class="stat-box-num" id="s-murojaatlar">0</div><div class="stat-box-label">Murojaatlar</div></div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dash-card">
+                    <div class="dash-card-title">⚡ Tezkor amallar</div>
+                    <div class="quick-actions">
+                        <button class="qa-btn" onclick="showSection('daily')">💡 Kunlik ma'lumot qo'sh</button>
+                        <button class="qa-btn" onclick="showSection('news'); openNewsForm()">📰 Yangilik qo'sh</button>
+                        <button class="qa-btn" onclick="showSection('documents'); openDocForm()">📄 Hujjat qo'sh</button>
+                        <button class="qa-btn" onclick="showSection('seminars'); openSemForm()">🎓 Seminar qo'sh</button>
+                        <button class="qa-btn" onclick="showSection('murojaatlar')">✉️ Murojaatlarni ko'r</button>
+                        <button class="qa-btn" onclick="showSection('monitoring'); openMonForm()">📊 Monitoring qo'sh</button>
+                    </div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-title">📋 So'nggi murojaatlar</div>
+                    <div id="recent-murojaatlar"><div class="empty-state">Yuklanmoqda...</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KUNLIK MA'LUMOT -->
+        <section id="sec-daily" class="section-content">
+            <div class="page-title">💡 Kunlik Ma'lumot</div>
+            <div class="card">
+                <div class="card-title">➕ Bugun uchun ma'lumot qo'shish</div>
+                <form onsubmit="saveDailyInfo(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Emoji belgisi</label>
+                            <input type="text" id="di-emoji" placeholder="🌱" maxlength="4" value="🌱" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sarlavha</label>
+                            <input type="text" id="di-title" placeholder="Bugungi fitosanitar maslahat" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Matn</label>
+                        <textarea id="di-text" rows="4" placeholder="Bugungi ma'lumot matni..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-save">💾 Saqlash</button>
+                </form>
+            </div>
+
+            <div class="card" style="margin-top:20px">
+                <div class="card-title">📋 Barcha kunlik ma'lumotlar</div>
+                <div id="daily-list"></div>
+            </div>
+        </section>
+
+        <!-- YANGILIKLAR -->
+        <section id="sec-news" class="section-content">
+            <div class="page-title-row">
+                <div class="page-title">📰 Yangiliklar</div>
+                <button class="btn-add" onclick="openNewsForm()">➕ Qo'shish</button>
+            </div>
+
+            <!-- Form -->
+            <div class="card" id="news-form-card" style="display:none;margin-bottom:20px">
+                <div class="card-title" id="news-form-title">➕ Yangi yangilik</div>
+                <form onsubmit="saveNews(event)" id="news-form">
+                    <input type="hidden" id="news-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sarlavha *</label>
+                            <input type="text" id="news-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategoriya *</label>
+                            <select id="news-category" required>
+                                <option value="Yangilik">Yangilik</option>
+                                <option value="Ogohlantirish">Ogohlantirish</option>
+                                <option value="Seminar">Seminar</option>
+                                <option value="Hisobot">Hisobot</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Emoji</label>
+                            <input type="text" id="news-emoji" placeholder="📰" maxlength="4" value="📰">
+                        </div>
+                        <div class="form-group">
+                            <label>Sana *</label>
+                            <input type="date" id="news-date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Qisqa matn *</label>
+                        <textarea id="news-text" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>To'liq matn</label>
+                        <textarea id="news-full" rows="5"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">💾 Saqlash</button>
+                        <button type="button" class="btn-cancel" onclick="closeNewsForm()">Bekor qilish</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div id="news-table-wrap"><div class="loading-text">Yuklanmoqda...</div></div>
+            </div>
+        </section>
+
+        <!-- HUJJATLAR -->
+        <section id="sec-documents" class="section-content">
+            <div class="page-title-row">
+                <div class="page-title">📄 Hujjatlar</div>
+                <button class="btn-add" onclick="openDocForm()">➕ Qo'shish</button>
+            </div>
+            <div class="card" id="doc-form-card" style="display:none;margin-bottom:20px">
+                <div class="card-title">➕ Yangi hujjat</div>
+                <form onsubmit="saveDoc(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nomi *</label>
+                            <input type="text" id="doc-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Turi *</label>
+                            <select id="doc-type" required>
+                                <option value="Qonun">Qonun</option>
+                                <option value="Buyruq">Buyruq</option>
+                                <option value="Yo'riqnoma">Yo'riqnoma</option>
+                                <option value="Hisobot">Hisobot</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Emoji</label>
+                            <input type="text" id="doc-emoji" value="📄" maxlength="4">
+                        </div>
+                        <div class="form-group">
+                            <label>Sana *</label>
+                            <input type="date" id="doc-date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Tavsif</label>
+                        <textarea id="doc-desc" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Hajmi (KB)</label>
+                        <input type="text" id="doc-size" placeholder="245 KB">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">💾 Saqlash</button>
+                        <button type="button" class="btn-cancel" onclick="closeDocForm()">Bekor qilish</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <div id="docs-table-wrap"><div class="loading-text">Yuklanmoqda...</div></div>
+            </div>
+        </section>
+
+        <!-- SEMINARLAR -->
+        <section id="sec-seminars" class="section-content">
+            <div class="page-title-row">
+                <div class="page-title">🎓 Seminarlar</div>
+                <button class="btn-add" onclick="openSemForm()">➕ Qo'shish</button>
+            </div>
+            <div class="card" id="sem-form-card" style="display:none;margin-bottom:20px">
+                <div class="card-title">➕ Yangi seminar</div>
+                <form onsubmit="saveSeminar(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nomi *</label>
+                            <input type="text" id="sem-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Holati *</label>
+                            <select id="sem-status" required>
+                                <option value="kelgusi">Kelgusi</option>
+                                <option value="o'tkazilgan">O'tkazilgan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sana *</label>
+                            <input type="date" id="sem-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vaqt</label>
+                            <input type="time" id="sem-time" value="10:00">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Joyi</label>
+                            <input type="text" id="sem-place" placeholder="Tuman hokimligi...">
+                        </div>
+                        <div class="form-group">
+                            <label>Ishtirokchilar soni</label>
+                            <input type="number" id="sem-participants" placeholder="50">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Tavsif</label>
+                        <textarea id="sem-desc" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">💾 Saqlash</button>
+                        <button type="button" class="btn-cancel" onclick="closeSemForm()">Bekor qilish</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <div id="seminars-table-wrap"><div class="loading-text">Yuklanmoqda...</div></div>
+            </div>
+        </section>
+
+        <!-- MONITORING -->
+        <section id="sec-monitoring" class="section-content">
+            <div class="page-title-row">
+                <div class="page-title">📊 Dala Monitoringi</div>
+                <button class="btn-add" onclick="openMonForm()">➕ Qo'shish</button>
+            </div>
+            <div class="card" id="mon-form-card" style="display:none;margin-bottom:20px">
+                <div class="card-title">➕ Yangi monitoring natijasi</div>
+                <form onsubmit="saveMonitoring(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Mahalla *</label>
+                            <input type="text" id="mon-mahalla" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ekin turi *</label>
+                            <input type="text" id="mon-ekin" placeholder="Bug'doy, Pomidor..." required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Maydon (gektar)</label>
+                            <input type="number" id="mon-area" placeholder="25">
+                        </div>
+                        <div class="form-group">
+                            <label>Holat *</label>
+                            <select id="mon-status" required>
+                                <option value="Sog'lom">✅ Sog'lom</option>
+                                <option value="Nazorat ostida">⚠️ Nazorat ostida</option>
+                                <option value="Xavfli">🚨 Xavfli</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Mas'ul</label>
+                            <input type="text" id="mon-responsible" placeholder="F.I.O.">
+                        </div>
+                        <div class="form-group">
+                            <label>Sana *</label>
+                            <input type="date" id="mon-date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Izoh</label>
+                        <textarea id="mon-note" rows="2"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">💾 Saqlash</button>
+                        <button type="button" class="btn-cancel" onclick="closeMonForm()">Bekor qilish</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <div id="monitoring-table-wrap"><div class="loading-text">Yuklanmoqda...</div></div>
+            </div>
+        </section>
+
+        <!-- GALEREYA -->
+        <section id="sec-gallery" class="section-content">
+            <div class="page-title">🖼️ Galereya</div>
+            <div class="card">
+                <div class="card-title">➕ Rasm qo'shish</div>
+                <form onsubmit="saveGallery(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sarlavha *</label>
+                            <input type="text" id="gal-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategoriya</label>
+                            <select id="gal-category">
+                                <option value="seminar">Seminar</option>
+                                <option value="dala">Dala ishlari</option>
+                                <option value="tadbir">Tadbirlar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Emoji (rasm o'rniga)</label>
+                            <input type="text" id="gal-emoji" value="📷" maxlength="4">
+                        </div>
+                        <div class="form-group">
+                            <label>Sana</label>
+                            <input type="date" id="gal-date">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">💾 Saqlash</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card" style="margin-top:16px">
+                <div id="gallery-admin-grid"></div>
+            </div>
+        </section>
+
+        <!-- MUROJAATLAR -->
+        <section id="sec-murojaatlar" class="section-content">
+            <div class="page-title">✉️ Murojaatlar</div>
+            <div class="card">
+                <div id="murojaatlar-table-wrap"><div class="loading-text">Yuklanmoqda...</div></div>
+            </div>
+        </section>
+
+        <!-- SOZLAMALAR -->
+        <section id="sec-settings" class="section-content">
+            <div class="page-title">⚙️ Sozlamalar</div>
+            <div class="card">
+                <div class="card-title">🌐 Sayt ma'lumotlari</div>
+                <form onsubmit="saveSettings(event)">
+                    <div class="form-group">
+                        <label>Sayt nomi</label>
+                        <input type="text" id="set-name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Telefon</label>
+                            <input type="text" id="set-phone">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="set-email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Manzil</label>
+                        <input type="text" id="set-address">
+                    </div>
+                    <div class="form-group">
+                        <label>Ish vaqti</label>
+                        <input type="text" id="set-hours">
+                    </div>
+                    <button type="submit" class="btn-save">💾 Saqlash</button>
+                </form>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+                <div class="card-title">🔑 Parolni o'zgartirish</div>
+                <form onsubmit="changePass(event)">
+                    <div class="form-group">
+                        <label>Yangi parol</label>
+                        <input type="password" id="new-pass" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn-save">🔐 Saqlash</button>
+                    <p style="font-size:12px;color:#888;margin-top:8px">* Parol faqat demo rejimda saqlanadi</p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

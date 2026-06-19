@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murojaat — Bandixon.himoya.uz</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-top"><div class="container"><span>📍 Bandixon tumani, Navoiy viloyati</span><div><a href="tel:+998956870-21-22">📞 +998 95 870 21 22</a></div></div></div>
+    <div class="header-main"><div class="container">
+        <div class="logo"><div class="logo-icon">🌿</div><div class="logo-text"><h1>Bandixon tumani O'simliklar karantini va himoyasi bo'limi</h1><p>Rasmiy axborot portali</p></div></div>
+        <div class="header-info"><div class="header-date" id="current-date"></div><div class="header-time" id="current-time">00:00:00</div></div>
+    </div></div>
+    <nav class="navbar"><div class="container">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        <ul id="nav-list">
+            <li><a href="../index.html">🏠 Bosh sahifa</a></li>
+            <li><a href="yangiliklar.html">📰 Yangiliklar</a></li>
+            <li><a href="hujjatlar.html">📄 Hujjatlar</a></li>
+            <li><a href="seminarlar.html">🎓 Seminarlar</a></li>
+            <li><a href="monitoring.html">📊 Monitoring</a></li>
+            <li><a href="galereya.html">🖼️ Galereya</a></li>
+            <li><a href="murojaat.html" class="active">✉️ Murojaat</a></li>
+            <li><a href="aloqa.html">📞 Aloqa</a></li>
+        </ul>
+    </div></nav>
+</header>
+
+<div class="page-header">
+    <div class="container">
+        <h1>✉️ Murojaat yuborish</h1>
+        <div class="breadcrumb"><a href="../index.html">Bosh sahifa</a> / <span>Murojaat</span></div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="murojaat-grid">
+
+            <!-- Form -->
+            <div class="murojaat-form-wrap">
+                <div class="info-card">
+                    <h3 style="font-size:18px;font-weight:700;color:var(--primary);margin-bottom:20px">📝 Murojaat formasi</h3>
+
+                    <div id="form-success" class="alert alert-success" style="display:none">
+                        ✅ Murojaatingiz muvaffaqiyatli yuborildi! Tez orada javob beramiz.
+                    </div>
+
+                    <form id="murojaat-form" onsubmit="submitForm(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">👤 Ism va familiya *</label>
+                                <input type="text" class="form-control" id="fullname" placeholder="Ismingizni kiriting" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">📞 Telefon raqami *</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="+998 XX XXX XX XX" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">✉️ Email manzil</label>
+                            <input type="email" class="form-control" id="email" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">📋 Murojaat turi *</label>
+                            <select class="form-control" id="type" required>
+                                <option value="">— Tanlang —</option>
+                                <option>Fitosanitar maslahat</option>
+                                <option>Karantin tekshiruvi so'rovi</option>
+                                <option>Zararkunanda haqida xabar</option>
+                                <option>Seminar ro'yxatdan o'tish</option>
+                                <option>Hujjat so'rovi</option>
+                                <option>Boshqa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">📍 Mahalla / Qishloq</label>
+                            <input type="text" class="form-control" id="location" placeholder="Qaysi mahalladan?">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">💬 Murojaat matni *</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="Murojaatingizni batafsil yozing..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:14px">
+                            📤 Yuborish
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info -->
+            <div>
+                <div class="info-card" style="margin-bottom:20px">
+                    <div class="info-card-title">ℹ️ Murojaat qoidalari</div>
+                    <ul style="list-style:none;font-size:14px;color:var(--text-gray);line-height:2">
+                        <li>✅ Murojaatlar 3 ish kuni ichida ko'rib chiqiladi</li>
+                        <li>✅ Javob telefon yoki email orqali yuboriladi</li>
+                        <li>✅ Shoshilinch holatlarda: <strong>+998 95 870 21 22</strong></li>
+                        <li>✅ Anonim murojaatlar ko'rib chiqilmaydi</li>
+                        <li>✅ To'liq va aniq ma'lumot bering</li>
+                    </ul>
+                </div>
+
+                <div class="info-card" style="margin-bottom:20px">
+                    <div class="info-card-title">📞 Tezkor aloqa</div>
+                    <ul class="contact-list">
+                        <li><span class="contact-name">Ishonch telefoni</span><span class="contact-phone">+998 71 200 09 03</span></li>
+                        <li><span class="contact-name">Tuman bo'limi</span><span class="contact-phone">+998 95 870 21 22</span></li>
+                        <li><span class="contact-name">Email</span><span class="contact-phone" style="font-size:12px">bandixon.himoya@mail.uz</span></li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">🕐 Ish vaqti</div>
+                    <ul style="list-style:none;font-size:14px;color:var(--text-gray);line-height:2">
+                        <li>📅 Dushanba — Juma: 9:00 — 18:00</li>
+                        <li>📅 Shanba: 9:00 — 13:00</li>
+                        <li>🔴 Yakshanba: Dam olish kuni</li>
+                        <li>⚡ Online: 24/7 murojaat qabul</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Bandixon tumani O'simliklar karantini va himoyasi bo'limi</span></div></div></footer>
+<button class="scroll-top" id="scroll-top" onclick="scrollToTop()">↑</button>
+<script src="../js/main.js"></script>
+<script>
+async function submitForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = '⏳ Yuborilmoqda...';
+    btn.disabled = true;
+
+    const data = {
+        fullname: document.getElementById('fullname').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        type: document.getElementById('type').value,
+        location: document.getElementById('location').value,
+        message: document.getElementById('message').value,
+        date: new Date().toISOString()
+    };
+
+    try {
+        const res = await fetch('/api/murojaat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (res.ok) {
+            document.getElementById('form-success').style.display = 'flex';
+            document.getElementById('murojaat-form').reset();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    } catch {
+        // Demo: form yuborilgandek ko'rsatish
+        document.getElementById('form-success').style.display = 'flex';
+        document.getElementById('murojaat-form').reset();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    btn.textContent = '📤 Yuborish';
+    btn.disabled = false;
+}
+document.addEventListener('DOMContentLoaded', () => updateClock());
+</script>
+</body>
+</html>
